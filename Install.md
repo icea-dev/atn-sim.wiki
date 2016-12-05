@@ -12,9 +12,9 @@ This guide intended to help you to download and install the simulator, including
 The following procedures were tested on Ubuntu 12.04 and Ubuntu 14.04. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
 ```
-git clone --recursive https://github.com/contemmcm/atn-sim
+git clone --recursive https://github.com/icea-dev/atn-sim.git
 cd atn-sim
-sudo make deps
+make deps
 make all
 sudo make install
 ```

@@ -178,7 +178,7 @@ destinations = asterixsrv
 
 [asterixsrv]
 type = asterix
-server = 127.0.0.1
+server = 172.16.0.255
 port = 40004
 sac = 232
 sic = 4
@@ -208,14 +208,16 @@ dbpass = atn_sim
 
 [dst03]
 type = asterix
-server = 10.0.1.2
-port = 40005
+server = 172.16.0.255
+port = 40004
+sac = 232
+sic = 4
 ```
 
 ##### Topic on ADS-B Security
 
 The ADS-B technology is easily spoofed. To see that, click on _network layer virtual nodes_ toolbox
-and select the PC node. Then, click on the canvas to create the new node.
+and select the PC node. Then, click on the canvas to create the new node. After, connect it to the 1090MHz wireless channel.
 
 During the simulation, double click on this PC node to open its console and execute the `adsb_ghost` script:
  
@@ -224,7 +226,7 @@ cd /opt/atn-sim/bin/
 ./adsb_ghost --rewrite-icao24 --flood
 ```
 
-Then, just wait to see ghost aircraft popping up on DUMP 1090 screen.
+Then, just wait to see ghost aircraft popping up on DUMP 1090 screen of your _ADS-B In_ sensor.
  
 ![Radar](https://github.com/icea-dev/atn-sim/wiki/figs/ghost_dump1090.png)
  
@@ -233,7 +235,7 @@ Then, just wait to see ghost aircraft popping up on DUMP 1090 screen.
 > ![Radar](https://github.com/icea-dev/atn-sim/wiki/figs/radar.png)
 
 The _radar_ node comes with _Radar_ service enabled, which implements primary and secundary surveillance radar.
-This service demands a configuration file called `radar.cfg`. It is divided in three sections: _Location_, _PSR_, _Network_.
+This service demands a configuration file called `radar.cfg`. It is divided in three sections: _Location_, _PSR_, and _Network_.
 
 The _Location_ section has three parameters: _latitude_, _longitude_, _altitude_. 
 The _latitude_ and _longitude_ are the coordinates in decimal degrees where the radar should be precisely located.
@@ -286,7 +288,7 @@ which _exercise_ is going to be executed, and also to map the nodes to the track
 To do so, it is required to create a special node in the simulation called _Track Server_. Click on _network layer virtual nodes_ toolbox,
 select _host_ and click on the canvas. Then, select the _link tool_ and connect the new host to any wireless LAN node.
 
-After, double click on the host, click on \[_Services...\]_ button, and enable the _TrackServer_ service. This service requires a configuration
+After, double click on the host, click on \[_Services..._\] button, and enable the _TrackServer_ service. This service requires a configuration
 file called _track_server.cfg_, which is divided in two sections: _Database_ and _Tracks_.
 
 ```
@@ -297,9 +299,9 @@ db_user = atn_sim
 db_pass = atn_sim
 
 [Tracks]
-server = 172.17.255.254
-port = 5006
-exercise = SPRINT5
+; server = 172.17.255.254
+; port = 5006
+exercise = DEMO1970
 n1 = 1
 n2 = 2
 n3 = 5

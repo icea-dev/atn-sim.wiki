@@ -168,9 +168,8 @@ In the virtual environment, the _ground station_ can access your host's MySQL se
 
 ##### Asterix Cat 21
 
-For _asterix_ type, there are three mandatory parameters: _type_, _server_, and _port_. The _type_ should be set to `asterix`.
-The _server_ is the IP address of the _Asterix Server_, which translates Mode S ES 1090 messages into Asterix Cat. 21.
-The _port_ is the UDP port that the _Asterix Server_ is awaiting messages.
+For _asterix_ type, there are five mandatory parameters: _type_, _server_, _port_, _sac_, and _sic_. The _type_ should be set to `asterix`.  The _server_ and _port_ parameters are, respectively, the IP address and port of the destination where to forward the Asterix Cat 21 messages. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
+
 
 ```
 [General]
@@ -181,24 +180,9 @@ destinations = asterixsrv
 type = asterix
 server = 127.0.0.1
 port = 40004
-```
-
-You need to enable the _AsterixServer_ service on the _ground station_ node to be able to forward Asterix Cat 21 messages to air traffic control center.
-This service has another configuration file called _asterixserver.cfg_, which has four mandatory parameters: _sic_, 
-_port_, _txport_, and _net_.
-
-```
-; asterixserver.cfg
-[General]
+sac = 232
 sic = 4
-port = 40004
-txport = 50004
-net = 172.16.0.255
 ```
-The _sic_ parameter is the _system identification code_ of the ADS-B sensor. The _port_ parameter is the UDP port where
-the server is waiting for incoming ADS-B messages in Mode S ES 1090 format. Be sure that the _port_ parameter on 
-_asterixserver.cfg_ is the same that the _port_ parameter on _adsbin.cfg_. The _net_ and _txport_ parameters are,
-respectively, the IP address and port of the destination where to forward the Asterix Cat 21 messages.
 
 ##### Multiple Destinations
 

@@ -34,7 +34,7 @@ The _Scale_ parameter maps screen pixels to real world distance (in meters). For
 The _Reference Point_ parameter includes the reference pixels on screen (usually X=0 and Y=0), and the corresponding latitude and longitude in decimal degrees.
 The _altitude_ parameter refers to the default/initial altitude of all nodes for the simulation. After these settings, press _Apply_ to confirm the new parameters. 
 
-In the example below, the simulation area was set to be on the Brasília-DF region.
+In the example below, the simulation area was set to be on the São Paulo region.
 
 ![Simulation Area](https://github.com/icea-dev/atn-sim/wiki/figs/sim_area.png)
 

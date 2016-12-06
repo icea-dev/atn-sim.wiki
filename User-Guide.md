@@ -186,7 +186,7 @@ sic = 4
 
 ##### Multiple Destinations
 
-It is possible to forward messages to several destinations usin a single instance of _ground station_. To do so, just add new targets to `destinations`
+It is possible to forward messages to several destinations using a single instance of _ground station_. To do so, just add new targets to `destinations`
 parameter, separated by a blank space.
 
 ```

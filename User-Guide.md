@@ -86,7 +86,7 @@ You configuration should look as follows:
 
 ![EMANE](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_emane.png)
 
-Finally, click on _link tool_ and drag a line from the nodes to the _wireless LAN_ (represented by a cloud).
+Press_Apply_ to save the new configuration. Finally, click on _link tool_ and drag a line from the nodes to the _wireless LAN_ (represented by a cloud).
  
 ![Link nodes to WLAN](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_alllinked.png)
 
@@ -101,12 +101,9 @@ The simulator comes with two surveillance sensors: radar and ADS-B. In the follo
 
 > ![ADS-B](https://github.com/icea-dev/atn-sim/wiki/figs/basestation.png)
 
-The ADS-B technology is divided in two submodules: ADS-B Out and ADS-B In. The ADS-B Out refers to the ADS-B transmitter,
-usually located on aircraft or airport ground vehicles. The ADS-B In submodule refers to the receiver, usually located on ground stations
-that forwards the received messages to the Air Traffic Control (ATC) center.
+The ADS-B technology is divided in two submodules: ADS-B Out and ADS-B In. The ADS-B Out refers to the ADS-B transmitter, usually located on aircraft or airport ground vehicles. The ADS-B In submodule refers to the receiver, usually located on ground stations that forwards the received messages to the Air Traffic Control (ATC) center.
 
-In the simulator, the _ground station_ node is the one that comes with _AdsbIn_ service enabled, which plays the role of an ADS-B In device (receiver), capturing and 
-forwarding all received ADS-B messages to one or more custom destinations.
+In the simulator, the _ground station_ node is the one that comes with _AdsbIn_ service enabled, which plays the role of an ADS-B In device (receiver), capturing and forwarding all received ADS-B messages to one or more custom destinations.
 
 There are three different supported destinations to which the _ground station_ can forward the received messages to:
 - DUMP 1090 (`type=dump1090`)
@@ -121,7 +118,7 @@ desired experiment.
 
 ##### Dump 1090
 
-Dump 1090 is a popular ADS-B decoder and visualizer specifically designed to work with RTLSDR devices (IPTV receivers).
+Dump 1090 is a popular ADS-B decoder and visualizer especially designed to work with RTLSDR devices (IPTV receivers).
 
 In order to send data to Dump 1090 software, there are three mandatory parameters: _type_, _server_, and _port_. The _type_ should be set to `dump1090`,
 which instructs the _ground station_ to encode the received messages in a format compatible with the Dump 1090 software.

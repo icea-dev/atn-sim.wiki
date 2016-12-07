@@ -186,8 +186,7 @@ sic = 4
 
 ##### Multiple Destinations
 
-It is possible to forward messages to several destinations using a single instance of _ground station_. To do so, just add new targets to `destinations`
-parameter, separated by a blank space.
+It is possible to forward messages to several destinations using a single instance of _ground station_. To do so, just add new targets to `destinations` parameter, separated by a blank space.
 
 ```
 [General]
@@ -237,9 +236,7 @@ Then, just wait to see ghost aircraft popping up on DUMP 1090 screen of your _AD
 The _radar_ node comes with _Radar_ service enabled, which implements primary and secundary surveillance radar.
 This service demands a configuration file called `radar.cfg`. It is divided in three sections: _Location_, _PSR_, and _Network_.
 
-The _Location_ section has three parameters: _latitude_, _longitude_, _altitude_. 
-The _latitude_ and _longitude_ are the coordinates in decimal degrees where the radar should be precisely located.
-When the simulation starts, the radar will be placed automatically on the _latitude_ and _longitude_ location set on those fields.
+The _Location_ section has three parameters: _latitude_, _longitude_, _altitude_. The _latitude_ and _longitude_ are the coordinates in decimal degrees where the radar should be precisely located. When the simulation starts, the radar will be placed automatically on the _latitude_ and _longitude_ location set on those fields.
 The _altitude_ is the altitude in meters of the radar.
 
 ```
@@ -261,6 +258,8 @@ destination = 172.16.0.255
 port = 20004
 mode = broadcast
 protocol = asterix
+sac = 232
+sic = 4
 ```
 
 The _PSR_ section has six parameters: _ssr_horizontal_coverage_, _psr_horizontal_coverage_, _vertical_coverage_, _min_angle_, _max_angle_, _sweep_time_. Below there are the explanation of each parameter:
@@ -273,10 +272,7 @@ The _PSR_ section has six parameters: _ssr_horizontal_coverage_, _psr_horizontal
 - _sweep_time_: the rotation time (in sec) of the radar.
 
  
-The _Network_ section has four parameters: _destination_, _port_, _mode_, and _protocol_. The _destination_ is the IP address to which the detected tracks will be forwarded to.
-Likewise, the _port_ is the transport layer port used to delivery the tracks. The _mode_ parameter can assume two values: `unicast` or `broadcast`. 
-The protocol can also assume two values: `asterix` or `icea`. If _asterix_ is chosen, the radar will forward messages
-in Asterix Cat. 34 and Cat. 48. If _icea_ is chosen, then it will forward messages in ICEA protocol format.
+The _Network_ section has four parameters: _destination_, _port_, _mode_, and _protocol_. The _destination_ is the IP address to which the detected tracks will be forwarded to. Likewise, the _port_ is the transport layer port used to delivery the tracks. The _mode_ parameter can assume two values: `unicast` or `broadcast`. The protocol can also assume two values: `asterix` or `icea`. If _asterix_ is chosen, the radar will forward messages in Asterix Cat. 34 and Cat. 48. If _icea_ is chosen, then it will forward messages in ICEA protocol format. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
 
 
 ### Aircraft Kinematics
